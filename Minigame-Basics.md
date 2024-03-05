@@ -1,5 +1,3 @@
-## Quick Start
-
 ### Minimal Minigame
 
 ```csharp
@@ -113,5 +111,19 @@ The following function, if used as an Event Handler, would cause an error:
 public static void SayHello()
 {
     Console.WriteLine("Hello World!");
+}
+```
+
+You can also use lambdas as Event Handlers, as long as they take the required parameter:
+
+```csharp
+Rectangle Rect = new()
+{
+    X = 100,
+    Y = 100,
+    Width = 100,
+    Height = 100,
+    Fill = "red",
+    OnClick = (args) => { Console.WriteLine("Hello World!"); }
 }
 ```

@@ -1,8 +1,8 @@
-## Add Minigame to Game
+### Add Minigame to Game
 
 There are two ways to add a minigame to the game itself:
 
-### TestPage
+#### TestPage
 
 If you want to quickly test your minigame, adding it to the test-page is the best option.
 
@@ -20,7 +20,7 @@ The parameter `MinigameDefClass` needs to be set the name of you minigame class,
 
 Please note, that if you reload the browser while still being on the test-page (indicated by the `/testpage` at the end of the URL of the tab), the code will be restarted, but the MouseService, KeyboardService, GameState and SlideService will not be initialized. So if you need them, you first have to navigate back to the Index and then go to the test-page.
 
-### Slides.json
+#### Slides.json
 
 if you want to properly integrate you minigame into the game, you have to add it in the `Slides.json` file, located at `Framework/wwwroot/Slides.json`. An entry for a minigame looks like this:
 
