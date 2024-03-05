@@ -4,7 +4,7 @@
 
 ## Minigames
 
--   Quick Start
+-   [Quick Start](Minigame-Quick-Start)
     -   Initializing Elements
     -   EventHandlers
 -   GameObjectContainers
