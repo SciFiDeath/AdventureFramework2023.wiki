@@ -4,10 +4,6 @@
 
 ## Minigames
 
--   [Quick Start](Minigame-Quick-Start)
-    -   Initializing Elements
-    -   EventHandlers
--   GameObjectContainers
--   Custom GameObjects
+-   [Quick Start](Minigame-Introduction.md/#quick-start)
 
 ## Contributing

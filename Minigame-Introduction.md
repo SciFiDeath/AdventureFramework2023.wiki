@@ -1,0 +1,117 @@
+## Quick Start
+
+### Minimal Minigame
+
+```csharp
+namespace Framework.Minigames.MinigameDefClasses;
+
+public class MyMinigame : MinigameDefBase
+{
+    public override string BackgroundImage { get; set; } = "path/to/image.png";
+}
+```
+
+This is the minimum a Minigame has to implement without the compiler complaining. But this is pretty boring, as it just shows the specified background image and there is no functionality whatsoever
+
+### Add UI-Elements
+
+Every UI ELement (at least as of now) is a SVG-Element. Let's say we want to add a rectangle.
+There are multiple ways to do that, each with slight differences.
+
+#### Member with direct initialization
+
+One way to add an element is to use the `[Element]` attribute
+To add it, just add the attribute to a member of the class which is an SVGElement. You can then initialize it right at the declaration.
+
+```csharp
+[Element]
+public Rectangle Rect { get; set; } = new()
+{
+    X = 100,
+    Y = 100,
+    Width = 100,
+    Height = 100,
+    Fill = "red"
+}
+```
+
+#### Member with initialization in constructor
+
+Initialization at declaration works in most cases, but has the downside of it not being possible to reference non-static members of the minigame-class. You can overcome this issue by defining the element in the constructor of the MinigameDefClass. This is important for most cases where you want to add functions to elements.
+
+```csharp
+public MyMinigame()
+{
+    Rect = new()
+    {
+        X = 100,
+        Y = 100,
+        Width = 100,
+        Height = 100,
+        Fill = "red",
+    };
+}
+```
+
+#### Dynamic Creation
+
+If you want to create lots of elements at once, or want to create elements in numbers which aren't constant during runtime, you can also add them dynamically. To do that, you just have to add them to the rendering container using `AddElement(GameObject element)`.
+
+> Note: `AddElement` just calls `Elements.Add` internally, but more on that later
+
+```csharp
+for (int i = 100; i < 1900; i += 100)
+{
+    var rect = new Rectangle()
+	{
+	    X = i,
+		Y = 100,
+		Width = 50,
+		Height = 50,
+		Fill = "blue",
+	};
+    AddElement(rect);
+}
+```
+
+### Event Handlers
+
+Just some shapes on an image aren't really interesting. To make the minigame actually resemble something like a game, we can add Event Handlers
+
+Most SVGElmenets have the Event Handler `OnClick`. To attach a function as said Event Handler, simply set it during object initialization:
+
+```csharp
+Rectangle Rect = new()
+{
+    X = 100,
+    Y = 100,
+    Width = 100,
+    Height = 100,
+    Fill = "red",
+    OnClick = MyFunction
+}
+```
+
+If is important to note, that non-static functions (functions that access instance data) can't be attached at [initialization at declaration](#member-with-direct-initialization). You have to attach them in the constructor or some other method.
+
+An Event Handler can be any function that follows the schema of `Action<EventArgs>`
+
+For example:
+
+```csharp
+public static void SayHello(EventArgs args)
+{
+    Console.WriteLine("Hello World!");
+}
+```
+
+The function must accept exactly one parameter, which must be of type `EventArgs`.
+
+The following function, if used as an Event Handler, would cause an error:
+
+```csharp
+public static void SayHello()
+{
+    Console.WriteLine("Hello World!");
+}
+```
