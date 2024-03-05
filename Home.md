@@ -4,6 +4,6 @@
 
 ## Minigames
 
--   [Quick Start](Minigame-Introduction.md/#quick-start)
+-   [Quick Start](Minigame-Introduction/#quick-start)
 
 ## Contributing
