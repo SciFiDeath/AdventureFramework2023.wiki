@@ -1,1 +1,13 @@
-Welcome to the soon-to-be documentation of this convoluted mess of a framework.
+# Documentation
+
+## Slides
+
+## Minigames
+
+-   Quick Start
+    -   Initializing Elements
+    -   EventHandlers
+-   GameObjectContainers
+-   Custom GameObjects
+
+## Contributing
