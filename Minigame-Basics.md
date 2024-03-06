@@ -172,8 +172,7 @@ At some point you want your minigame to end. To do this, your minigame-class has
 
 For the method to work, the minigame needs to be [integrated in Slides.json](Minigame-Integration#slidesjson).
 
-**WILL BE CHANGED IN THE NEAR FUTURE**
-
+**WILL BE CHANGED IN THE NEAR FUTURE**<br>
 If `Finish` is called, the game routes to the Slide specified in `"FallbackSlide"`.
 
 The `Finish` method takes one parameter, the `bool success`. It doesn't matter if it is `true` or `false`, it does the same in either cases.
