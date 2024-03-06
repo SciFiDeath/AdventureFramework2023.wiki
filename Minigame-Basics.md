@@ -1,6 +1,6 @@
 ### Minimal Minigame
 
-```csharp
+```cs
 namespace Framework.Minigames.MinigameDefClasses;
 
 public class MyMinigame : MinigameDefBase
@@ -21,7 +21,7 @@ There are multiple ways to do that, each with slight differences.
 One way to add an element is to use the `[Element]` attribute
 To add it, just add the attribute to a member of the class which is an SVGElement. You can then initialize it right at the declaration.
 
-```csharp
+```cs
 [Element]
 public Rectangle Rect { get; set; } = new()
 {
@@ -37,7 +37,7 @@ public Rectangle Rect { get; set; } = new()
 
 Initialization at declaration works in most cases, but has the downside of it not being possible to reference non-static members of the minigame-class. You can overcome this issue by defining the element in the constructor of the MinigameDefClass. This is important for most cases where you want to add functions to elements.
 
-```csharp
+```cs
 public MyMinigame()
 {
     Rect = new()
@@ -57,7 +57,7 @@ If you want to create lots of elements at once, or want to create elements in nu
 
 > Note: `AddElement` just calls `Elements.Add` internally, but more on that later
 
-```csharp
+```cs
 for (int i = 100; i < 1900; i += 100)
 {
     var rect = new Rectangle()
@@ -78,7 +78,7 @@ Just some shapes on an image aren't really interesting. To make the minigame act
 
 Most SVGElmenets have the Event Handler `OnClick`. To attach a function as said Event Handler, simply set it during object initialization:
 
-```csharp
+```cs
 Rectangle Rect = new()
 {
     X = 100,
@@ -96,7 +96,7 @@ An Event Handler can be any function that follows the schema of `Action<EventArg
 
 For example:
 
-```csharp
+```cs
 public static void SayHello(EventArgs args)
 {
     Console.WriteLine("Hello World!");
@@ -107,7 +107,7 @@ The function must accept exactly one parameter, which must be of type `EventArgs
 
 The following function, if used as an Event Handler, would cause an error:
 
-```csharp
+```cs
 public static void SayHello()
 {
     Console.WriteLine("Hello World!");
@@ -116,7 +116,7 @@ public static void SayHello()
 
 You can also use lambdas as Event Handlers, as long as they take the required parameter:
 
-```csharp
+```cs
 Rectangle Rect = new()
 {
     X = 100,
@@ -127,3 +127,53 @@ Rectangle Rect = new()
     OnClick = (args) => { Console.WriteLine("Hello World!"); }
 }
 ```
+
+### Update the UI
+
+Lets say you have this rectangle, with an OnClick Event Handler that increases the x-coordinate (moves it to the right):
+
+```cs
+Rectangle Rect = new()
+{
+    X = 100,
+    Y = 100,
+    Width = 100,
+    Height = 100,
+    Fill = "red",
+    OnClick = Move
+};
+```
+
+```cs
+public void Move(EventArgs args)
+{
+    Rect.X += 10;
+}
+```
+
+You will notice that, if you click on the rectangle, the function gets called, but the rectangle stays where it is. This is because Blazor only rerenders the page if it detects some change, and normally, this doesn't happen when you update the properties of an SVGElement.
+If you want to force a rerender, you can call the `Update` method, which your minigame class should have inherited from `MinigameDefBase`.
+
+If we modify the `Move` function like this
+
+```cs
+public void Move(EventArgs args)
+{
+    Rect.X += 10;
+    Update();
+}
+```
+
+the rectangle moves when clicked.
+
+### Finish the Minigame
+
+At some point you want your minigame to end. To do this, your minigame-class has inherited another function from `MinigameDefBase`, the `Finish` method.
+
+For the method to work, the minigame needs to be [integrated in Slides.json](Minigame-Integration#slidesjson).
+
+**WILL BE CHANGED IN THE NEAR FUTURE**
+
+If `Finish` is called, the game routes to the Slide specified in `"FallbackSlide"`.
+
+The `Finish` method takes one parameter, the `bool success`. It doesn't matter if it is `true` or `false`, it does the same in either cases.
