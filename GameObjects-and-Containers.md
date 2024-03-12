@@ -50,8 +50,7 @@ The key in the dictionary are the `Id` of the object.
 
 **Indexer**
 
-`GameObjectContainer[string id] = T value`: This is a so called indexer. You can add objects to the container the same way you assign values to an index in a list or array.<br>
-You can also
+`GameObjectContainer[string id] = T value`: This is a so called indexer. You can add objects to the container the same way you assign values to an index in a list or array. You can also access values in this way.
 
 -   `void Add(T element)`: Adds an object to the container. If an object with same Id already exists in the container, an exception will be thrown.
 
