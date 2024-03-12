@@ -18,7 +18,7 @@ If you want to quickly test your minigame, adding it to the test-page is the bes
 
 The parameter `MinigameDefClass` needs to be set the name of you minigame class, including namespace. E.g. `Framework.Minigames.MinigameDefClasses.MyMinigame`.
 
-Please note, that if you reload the browser while still being on the test-page (indicated by the `/testpage` at the end of the URL of the tab), the code will be restarted, but the MouseService, KeyboardService, GameState and SlideService will not be initialized. So if you need them, you first have to navigate back to the Index and then go to the test-page.
+**Please note, that if you reload the browser while still being on the test-page (indicated by the `/testpage` at the end of the URL of the tab), the code will be restarted, but the MouseService, KeyboardService, GameState and SlideService will not be initialized. So if you need them, you first have to navigate back to the Index and then go to the test-page.**
 
 #### Slides.json
 
