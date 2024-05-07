@@ -6,7 +6,7 @@
 
 -   [Minigame Basics](Minigame-Basics)
 -   [GameObjects and SVGElements](GameObjects-and-Containers)
--   [SVGElement Reference](SVGElement-Reference)
+-   [SVGElement Reference](SVG-Element-Reference)
 -   [Minigame Integration](Minigame-Integration)
 
 -   [GameState and Inventory]
