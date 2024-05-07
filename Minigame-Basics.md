@@ -1,4 +1,4 @@
-### Minimal Minigame
+## Minimal Minigame
 
 ```cs
 namespace Framework.Minigames.MinigameDefClasses;
@@ -11,12 +11,12 @@ public class MyMinigame : MinigameDefBase
 
 This is the minimum a Minigame has to implement without the compiler complaining. But this is pretty boring, as it just shows the specified background image and there is no functionality whatsoever
 
-### Add UI-Elements
+## Add UI-Elements
 
 Every UI ELement (at least as of now) is a SVG-Element. Let's say we want to add a rectangle.
 There are multiple ways to do that, each with slight differences.
 
-#### Member with direct initialization
+### Member with direct initialization
 
 One way to add an element is to use the `[Element]` attribute
 To add it, just add the attribute to a member of the class which is an SVGElement. You can then initialize it right at the declaration.
@@ -33,7 +33,7 @@ public Rectangle Rect { get; set; } = new()
 }
 ```
 
-#### Member with initialization in constructor
+### Member with initialization in constructor
 
 Initialization at declaration works in most cases, but has the downside of it not being possible to reference non-static members of the minigame-class. You can overcome this issue by defining the element in the constructor of the MinigameDefClass. This is important for most cases where you want to add functions to elements.
 
@@ -51,7 +51,7 @@ public MyMinigame()
 }
 ```
 
-#### Dynamic Creation
+### Dynamic Creation
 
 If you want to create lots of elements at once, or want to create elements in numbers which aren't constant during runtime, you can also add them dynamically. To do that, you just have to add them to the rendering container using `AddElement(GameObject element)`.
 
@@ -72,7 +72,7 @@ for (int i = 100; i < 1900; i += 100)
 }
 ```
 
-### Event Handlers
+## Event Handlers
 
 Just some shapes on an image aren't really interesting. To make the minigame actually resemble something like a game, we can add Event Handlers
 
@@ -128,7 +128,7 @@ Rectangle Rect = new()
 }
 ```
 
-### Update the UI
+## Update the UI
 
 Lets say you have this rectangle, with an OnClick Event Handler that increases the x-coordinate (moves it to the right):
 
@@ -166,13 +166,27 @@ public void Move(EventArgs args)
 
 the rectangle moves when clicked.
 
-### Finish the Minigame
+## Finish the Minigame
 
 At some point you want your minigame to end. To do this, your minigame-class has inherited another function from `MinigameDefBase`, the `Finish` method.
 
-For the method to work, the minigame needs to be [integrated in Slides.json](Minigame-Integration#slidesjson).
+```cs
+void Finish(List<List<string>>? actions, string? route = null)
+```
 
-**WILL BE CHANGED IN THE NEAR FUTURE**<br>
-If `Finish` is called, the game routes to the Slide specified in `"FallbackSlide"`.
+-   `actions`: A list of lists of strings, which work the same way as the Actions in Slides.json TODO:Add Link
+-   `route`: A shorthand to route to the Slide specified by the parameter. Defaults to `null`
 
-The `Finish` method takes one parameter, the `bool success`. It doesn't matter if it is `true` or `false`, it does the same in either cases.
+If you want to finish the minigame and go to a slide with id `"OtherSlide"`, you can call `Finish` like this:
+
+```cs
+Finish(null, "OtherSlide");
+```
+
+Here the first parameter is set to `null`, as we don't want to pass anything
+
+The aforementioned expression is equivalent to
+
+```cs
+Finish([["Route", "OtherSlide"]]);
+```
