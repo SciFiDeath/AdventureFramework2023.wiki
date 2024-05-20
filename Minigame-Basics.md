@@ -76,7 +76,7 @@ for (int i = 100; i < 1900; i += 100)
 
 Just some shapes on an image aren't really interesting. To make the minigame actually resemble something like a game, we can add Event Handlers
 
-Most SVGElmenets have the Event Handler `OnClick`. To attach a function as said Event Handler, simply set it during object initialization:
+All SVGElements have the Event Handler `OnClick`. To attach a function as said Event Handler, simply set it during object initialization:
 
 ```cs
 Rectangle Rect = new()
@@ -90,7 +90,7 @@ Rectangle Rect = new()
 }
 ```
 
-If is important to note, that non-static functions (functions that access instance data) can't be attached at [initialization at declaration](#member-with-direct-initialization). You have to attach them in the constructor or some other method.
+It is important to note, that non-static functions (functions that access instance data) can't be attached at [initialization at declaration](#member-with-direct-initialization). You have to attach them in the constructor or some other method.
 
 An Event Handler can be any function that follows the schema of `Action<EventArgs>`
 
@@ -130,7 +130,7 @@ Rectangle Rect = new()
 
 ## Update the UI
 
-Lets say you have this rectangle, with an OnClick Event Handler that increases the x-coordinate (moves it to the right):
+Let's say you have this rectangle, with an OnClick Event Handler that increases the x-coordinate (moves it to the right):
 
 ```cs
 Rectangle Rect = new()
@@ -152,7 +152,7 @@ public void Move(EventArgs args)
 ```
 
 You will notice that, if you click on the rectangle, the function gets called, but the rectangle stays where it is. This is because Blazor only rerenders the page if it detects some change, and normally, this doesn't happen when you update the properties of an SVGElement.
-If you want to force a rerender, you can call the `Update` method, which your minigame class should have inherited from `MinigameDefBase`.
+If you want to force a re-render, you can call the `Update` method, which your minigame class should have inherited from `MinigameDefBase`.
 
 If we modify the `Move` function like this
 

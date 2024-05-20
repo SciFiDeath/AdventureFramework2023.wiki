@@ -4,15 +4,22 @@
 
 ## Minigames
 
+### Guides
+
 -   [Minigame Basics](Minigame-Basics)
 -   [GameObjects and SVGElements](GameObjects-and-Containers)
--   [SVGElement Reference](SVG-Element-Reference)
 -   [Minigame Integration](Minigame-Integration)
 
--   [GameState and Inventory]
+### Utilities
 
+-   [GameState and Inventory]
 -   [Keyboard and Mouse monitoring](Mouse-and-Keyboard-Services.md)
+-   [Slide-Service]
+
+### Advanced
+
 -   [Custom GameObjects]
+-   [SVGElement Reference](SVG-Element-Reference)
 
 ## Contributing
 
