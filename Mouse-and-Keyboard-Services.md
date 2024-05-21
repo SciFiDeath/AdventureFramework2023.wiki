@@ -91,10 +91,62 @@ private void MyMinigameElement_OnClick(EventArgs e)
 
 ## KeyboardService
 
+The KeyboardService has many similarities to the MouseService. It also has events you can subscribe to, and methods you can call to get information about the state of the keyboard.
+
 ### Events
+
+The KeyboardService provides 2 events: `OnKeyDown` and `OnKeyUp`. MinigameDefBase has two virtual methods named `OnKeyDown` and `OnKeyUp` which you can override to implement your own event handler.
+
+```csharp
+public class MyMinigameDef : MinigameDefBase
+{
+    public override void OnKeyDown(object? sender, KeyEventArgs e)
+    {
+        // Do something when a key is pressed
+    }
+
+    public override void OnKeyUp(object? sender, KeyEventArgs e)
+    {
+        // Do something when a key is released
+    }
+}
+```
+
+The `KeyEventArgs` class has the following properties:
+
+```csharp
+public class KeyEventArgs : EventArgs
+{
+	public string Key // keycode of the key
+	public bool Down  // true = key was pressed, false = key was released
+}
+```
+
+The `Key` string is the code of the concerned key, you can find a full list of key codes [here](https://www.freecodecamp.org/news/javascript-keycode-list-keypress-event-key-codes/) (the event.code column).
 
 ### Methods
 
+The KeyboardService also has some methods you can call to get information about the keyboard state. The methods are:
+
+-   `bool GetKeyState(string key)` - Returns true if the key is currently pressed, false otherwise. The key parameter is a string of the keycode of the key you want to check.
+-   `Dictionary<string, bool> GetKeyboardState()` - Returns a dictionary with all the keys and their states. The key is the keycode of the key, and the value is a boolean indicating if the key is pressed or not.
+
 ### Examples
 
-### Keys
+```csharp
+// Get the state of a key
+bool spacePressed = KeyboardService.GetKeyState("Space");
+```
+
+```csharp
+// Get the state of all keys
+Dictionary<string, bool> keyboardState = KeyboardService.GetKeyboardState();
+if (keyboardState["Space"])
+{
+    // Do something when the space key is pressed
+}
+```
+
+## Note
+
+The MouseService and KeyboardService are not available in the constructor of the MinigameDefBase, so you can't use them there. You can use them in the `AfterInit` if you need something to happen at the start of the minigame.
