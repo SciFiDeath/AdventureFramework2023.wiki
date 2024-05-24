@@ -1,11 +1,13 @@
 # Disclaimer
+
 This class just avoids boilerplate code and introduces a bit of consistency to the dialogue layout. You can use your own shapes and logic to create dialogue using the already existent Text. This class will be updated but usage and behavior should stay the same.
 
 # Class Methods explained
 
 `DrawQuitButton()` returns an Image with the following info:
- - Image path of an arrow pointing to the left
- - X, Y, Z, Width, Height
+
+-   Image path of an arrow pointing to the left
+-   X, Y, Z, Width, Height
 
 `DrawForwardButton()` does the same as `DrawQuitButton()` but with a right arrow image
 
@@ -17,7 +19,7 @@ ToDo: Step by Step Tutorial
 
 ## Minigame Example that uses Dialogue
 
-```
+```cs
 
 namespace Framework.Minigames.MinigameDefClasses;
 
@@ -32,11 +34,11 @@ public class DimitriDialogue : MinigameDefBase
 	private Image ForwardButton { get; set;}
 
 	private Dialogue dialogue;
-	
+
 	//MINIGAME STUFF
 	[Element]
-	public required Rectangle NpcHitBox { get; set;} 
-	
+	public required Rectangle NpcHitBox { get; set;}
+
 	List<List<string>> messages = [
 		["player", "Hello"],
 		["npc", "bring me something"],
@@ -46,7 +48,7 @@ public class DimitriDialogue : MinigameDefBase
 	];
 
 	public DimitriDialogue(){
-		
+
 		dialogue = new Dialogue(messages);
 
 		NpcHitBox = new(){
@@ -61,7 +63,7 @@ public class DimitriDialogue : MinigameDefBase
 	}
 
 	public async Task StartDialogueAsync(){
-		
+
 		bool quit = false;
 		bool forward = false;
 
@@ -79,21 +81,21 @@ public class DimitriDialogue : MinigameDefBase
 
 
 		foreach (List<string> speech in messages){
-			
+
 			GameObjectContainer<SVGElement> Bubble = dialogue.DrawSpeechBubble(speech[0], speech[1]);
-			
+
 			AddElementsInContainer(Bubble);
 
 			Update();
 
 			await WaitForConditionAsync(() => forward || quit);
-			
+
 			foreach (string key in Bubble.Keys){
 				Elements.Remove(key);
 			}
 
 			if (quit == true){
-				
+
 				Update();
 				break;
 			}
@@ -102,7 +104,7 @@ public class DimitriDialogue : MinigameDefBase
 
 			Update();
 		}
-		
+
 
 	}
 
