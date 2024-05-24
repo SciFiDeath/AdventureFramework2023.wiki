@@ -16,6 +16,7 @@
 -   [GameState and Inventory](GameState-and-Inventory)
 -   [Keyboard and Mouse monitoring](Mouse-and-Keyboard-Services.md)
 -   [Slide-Service]
+-   [Dialogue](Dialogue.md)
 
 ### Advanced
 
