@@ -1,6 +1,6 @@
-In the MinigameDefClass, you also have access to the GameState and the Inventory.
+In the MinigameDefClass, you have access to the GameState and the Inventory.
 
-The GameState also contains the Inventory, which is a list of items that the player has collected. The Inventory is a list of strings, and you can add or remove items from the Inventory.
+> Note: The GameState is a class with contains all the methods listed here. The GameState also refers to the dictionary of bools that is contained by the GameState _class_. Might be confusing, but we're stuck with it.
 
 ## GameState
 
@@ -14,10 +14,27 @@ The GameState contains a big dictionary of booleans, that can be used to store s
 -   `bool TryGetState(string name, out bool value)`: Try to get the value of a GameState entry. If the entry does not exist, it will return false and value will be false.
 -   `void ToggleState(string name)`: Toggle the value of a GameState entry. If the entry does not exist, it will raise an error.
 -   `TryToggleState(string name)`: Try to toggle the value of a GameState entry. If the entry does not exist, it will return false.
--   `AddItem(string id)`: Add an item to the Inventory.
--   `RemoveItem(string id)`: Remove an item from the Inventory.
--   `bool CheckForItem(string id)`: Check if an item is in the Inventory.
 
 ### gamestate.json
 
 While you can add entries to the GameState using `SetState`, I don't recommend this. Instead, you should use the `gamestate.json` file. This file is an object with string keys and boolean values. If you add an entry to this file, it will be loaded into the GameState. Make sure to name the entries in a way that makes sense, it is better to be overdescriptive than to be too short. Beware of the fact, that the visibilities of the slides are named in the format `slideId.buttonId`, so make sure that your keys don't collide with these.
+
+## Inventory
+
+The GameState also contains the inventory, which is a list of all items that the player currently has. The naming might be confusing, but you should not confuse the GameState _class_ with the dictionary of bools it contains (often referred to as the GameState).
+
+### Methods
+
+-   `AddItem(string id)`: Add an item to the Inventory.
+-   `RemoveItem(sktring id)`: Remove an item from the Inventory.
+-   `bool CheckForItem(string id)`: Check if an item is in the Inventory.
+
+### items.json
+
+For you to be even able to add items to the inventory, said items first need to exists. You can declare items in the `items.json` file. This file is an object with string keys and object values. The object values then in turn contain the following keys:
+
+-   `name`: The name of the item.
+-   `description`: The description of the item.
+-   `image`: The path to the image of the item.
+
+The keys of the items in the `items.json` file are the ids you use to add items to the inventory.
