@@ -13,7 +13,7 @@ The GameState contains a big dictionary of booleans, that can be used to store s
 -   `bool CheckForState(string name)`: Check if a GameState entry exists.
 -   `bool TryGetState(string name, out bool value)`: Try to get the value of a GameState entry. If the entry does not exist, it will return false and value will be false.
 -   `void ToggleState(string name)`: Toggle the value of a GameState entry. If the entry does not exist, it will raise an error.
--   `TryToggleState(string name)`: Try to toggle the value of a GameState entry. If the entry does not exist, it will return false.
+-   `bool TryToggleState(string name)`: Try to toggle the value of a GameState entry. If the entry does not exist, it will return false.
 
 ### gamestate.json
 
@@ -25,8 +25,8 @@ The GameState also contains the inventory, which is a list of all items that the
 
 ### Methods
 
--   `AddItem(string id)`: Add an item to the Inventory.
--   `RemoveItem(sktring id)`: Remove an item from the Inventory.
+-   `void AddItem(string id)`: Add an item to the Inventory.
+-   `void RemoveItem(string id)`: Remove an item from the Inventory.
 -   `bool CheckForItem(string id)`: Check if an item is in the Inventory.
 
 ### items.json

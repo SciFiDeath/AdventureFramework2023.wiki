@@ -50,7 +50,7 @@
         <td align=center colspan=3><strong>Slide Level</strong></th>
     </tr>
     <tr>
-        <td><code>*Tags</code></td>
+        <td><code>Tags</code></td>
         <td>
             Array of strings. Tags can be used to mark a slide. Basically a dodgy solution to implement more functionality without changing the structure of the json too much.
         </td>
@@ -75,7 +75,7 @@
         <td align=center colspan=3 ><strong>Button Level</strong></th>
     </tr>
     <tr>
-        <td><code>*Tags</code></td>
+        <td><code>Tags</code></td>
         <td>
             List of strings cotaining tags to mark a button. Pretty much the same as the <code>Tag</code> in the slide object.
         </td>
@@ -110,7 +110,7 @@
         <td>Required. If a button should have no actions, set it to an empty array. (maybe make it nullable?)</td>
     </tr>
     <tr>
-        <td><code>*Visible</code></td>
+        <td><code>Visible</code></td>
         <td>
             Controls visibility of the Slide. If it is set, a GameState entry is generated automatically.
             <ul>
@@ -123,13 +123,14 @@
             <code>"Visible": false</code> on a Button with Id <code>Button1</code> on a Slide with Id <code>Slide1</code> this GameState entry: <code>Slide1.Button1: false</code>
         </td>
     </tr>
-    <tr>
+    <!-- Not implemented, not planned -->
+    <!-- <tr>
         <td><code>*ZIndex</code></td>
         <td>
             The z-index of the button. The higher the number, the more on top it is. If not specified, the order of the buttons in the json file is used (or whatever order it is when you iterate over it in a foreach-loop).
         </td>
         <td>Optional</td>
-    </tr>
+    </tr> -->
 
 </table>
 
@@ -248,15 +249,7 @@ Actions are quite a convoluted mess.
         <td>
             Changes the slide to the one specified in the parameters.
         </td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td>
-            <code>*PlaySound</code>
-        </td>
-        <td>Plays a sound</td>
-        <td></td>
+        <td>(Id of the Slide to route to)</td>
         <td></td>
     </tr>
     <tr>
@@ -264,7 +257,7 @@ Actions are quite a convoluted mess.
             <code>AddItem</code>
         </td>
         <td>Add the item with the specified id to the inventory</td>
-        <td></td>
+        <td>(Id of the item to add)</td>
         <td></td>
     </tr>
     <tr>
@@ -272,7 +265,7 @@ Actions are quite a convoluted mess.
             <code>RemoveItem</code>
         </td>
         <td>Remove the item with the specified id from the inventory</td>
-        <td></td>
+        <td>(Id of the item to remove)</td>
         <td></td>
     </tr>
     <tr>
@@ -280,7 +273,7 @@ Actions are quite a convoluted mess.
             <code>SetGameState</code>
         </td>
         <td>Set the value of a GameState entry</td>
-        <td></td>
+        <td>(Id of the GameState entry to change), (value, can be "true", "false", "toggle")</td>
         <td></td>
     </tr>
     <tr>
@@ -288,7 +281,7 @@ Actions are quite a convoluted mess.
             <code>RequireItem</code>
         </td>
         <td>Checks if item with specified id is present in the inventory. To check if an item is not present, add a <code>!</code> in front of the id. If true, it proceeds with executing the rest of the actions. If false, it exits.</td>
-        <td></td>
+        <td>(Id of the item)</td>
         <td></td>
     </tr>
     <tr>
@@ -296,7 +289,7 @@ Actions are quite a convoluted mess.
             <code>RequireGameState</code>
         </td>
         <td>Checks if the specified GameState is true. To check if  a GameState entry is false, add a <code>!</code> in front of the key. If true, it proceeds with executing the rest of the actions, if false, it exits.</td>
-        <td></td>
+        <td>(Id of the GameState entry)</td>
         <td></td>
     </tr>
     <tr>
@@ -304,7 +297,7 @@ Actions are quite a convoluted mess.
             <code>StartBlock</code>
         </td>
         <td>If this action is followed by a <code>Require</code> action, it checks if said Require evals to true, it executes the following code block. If it is false, it jumps to the corresponding <code>EndBlock</code> action.</td>
-        <td></td>
+        <td>(arbitrary name for block)</td>
         <td></td>
     </tr>
     <tr>
@@ -312,13 +305,45 @@ Actions are quite a convoluted mess.
             <code>EndBlock</code>
         </td>
         <td>Denotes the end of a block started with <code>StartBlock</code>. Every <code>StartBlock</code> must have a corresponding <code>EndBlock</code> action. Else it will raise an error</td>
+        <td>(arbitrary name for block)</td>
         <td></td>
+    </tr>
+    <tr>
+        <td>
+            <code>PlaySound</code>
+        </td>
+        <td>Plays a sound</td>
+        <td>(path to the audio file)</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>
+            <code>PlayMusic</code>
+        </td>
+        <td>Plays music. Will loop until it is stopped</td>
+        <td>(path to the audio file)</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>
+            <code>StopMusic</code>
+        </td>
+        <td>Stops the music from playing (not pause)</td>
+        <td>(no param required, but you have to have a second element in the array, so just any string)</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>
+            <code>Sleep</code>
+        </td>
+        <td>Stops execution of actions for specified time</td>
+        <td>(time in milliseconds)</td>
         <td></td>
     </tr>
     <tr>
         <td><code>Exit</code>
         <td>Stop execution of further actions</td>
-        <td></td>
+        <td>(again, no param needed, but just any string)</td>
         <td></td>
     </tr>
 </table>
