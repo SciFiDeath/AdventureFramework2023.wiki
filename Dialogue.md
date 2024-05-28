@@ -11,11 +11,15 @@ This class just avoids boilerplate code and introduces a bit of consistency to t
 
 `DrawForwardButton()` does the same as `DrawQuitButton()` but with a right arrow image
 
-`DrawSpeechBubble(string speaker, string message)` takes a name and message and generates a Rectangle Element, Text Element for the message and a Text Element for displaying the speaker name. It returns these Elements in a `GameObjectContainer<SVGElement>`
+`DrawSpeechBubble(string speaker, string message, bool autoPlacement = true, int x = CENTERX, int y = CENTERY)` takes a name and message and generates a Rectangle Element, Text Element for the message and a Text Element for displaying the speaker name. `autoPlacement` is set to true by default which places the generated Bubbles at fixed places depending on who speaks. Here are the rules for placing:
+ - If only one speaker is involved in the dialogue the bubble will be placed in the center.
+ - If the speakers name is "Player" then the bubble will be placed at the bottom center unless rule 1 applies
+ - If there is no speaker called "Player" then the second Speaker in the dialogue will be placed at the bottom center
+ - If there are more than two speakers then the third will placed at the same position as the first speaker. If you have more than two speakers than I would just choose the position yourself by **setting autoPlacement to false and setting x and y**.
 
-# Usage
+Ultimately it returns these Elements in a `GameObjectContainer<SVGElement>`
 
-ToDo: Step by Step Tutorial
+If you want to change the properties of any element in the Container you can use `Container.Values` to get the elements and then adjust them.
 
 ## Minigame Example that uses Dialogue
 
