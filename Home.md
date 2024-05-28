@@ -2,7 +2,7 @@
 
 ## Slides
 
--   [Slide Guide](Slide-Guide)
+-   [Slide Guide]
 
 -   [Slide Specification](Slides_json_spec)
 
@@ -29,5 +29,6 @@
 
 ## Contributing
 
+-   [Structure of the repository](Structure-of-the-repository)
 -   [Working with forks and branches]
 -   [Pull Requests]
