@@ -10,7 +10,7 @@
 
 ### Guides
 
--   [Minigame Basics](Minigame-Basics.md)
+-   [Minigame Basics](Minigame-Basics)
 -   [Advanced Minigame Features](Advanced-Minigame-Features)
 -   [GameObjects and SVGElements](GameObjects-and-Containers)
 -   [Minigame Integration](Minigame-Integration)
