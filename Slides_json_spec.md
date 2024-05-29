@@ -52,9 +52,9 @@
     <tr>
         <td><code>Tags</code></td>
         <td>
-            Array of strings. Tags can be used to mark a slide. Basically a dodgy solution to implement more functionality without changing the structure of the json too much.
+            Array of strings. Tags can be used to mark a slide. Basically a dodgy solution to implement more functionality without changing the structure of the json too much. 
         </td>
-        <td>Optional</td>
+        <td>Optional. The slide on which the game will start, must contain the tag <code>"START"</code></td>
     </tr>
     <tr>
         <td><code>Image</code></td>
@@ -68,7 +68,14 @@
         <td>
             A dictionary containing the data for all the buttons on the slide.
         </td>
-        <td>Required. If a Slide should have no buttons (which should never be the case as you would be trapped there), just set it as an empty object</td>
+        <td>Required. If a Slide should have no buttons (which should almost never be the case as you would be trapped there), just set it as an empty object</td>
+    </tr>
+    <tr>
+        <td><code>OnEnter</code></td>
+        <td>
+            Array of actions, works the same as the <code>Actions</code> field of a button. These actions are executed when the slide is entered. <a href=#actions>More on actions</a>
+        </td>
+        <td>Optional. If you have an empty buttons object, and an no OnEnter, it will raise an error</td>
     </tr>
     <!--  -->
     <tr>
@@ -250,7 +257,7 @@ Actions are quite a convoluted mess.
             Changes the slide to the one specified in the parameters.
         </td>
         <td>(Id of the Slide to route to)</td>
-        <td></td>
+        <td>Route to slide named <code>Slide1</code>: <code>["Route", "Slide1"]</code></td>
     </tr>
     <tr>
         <td>
@@ -258,7 +265,7 @@ Actions are quite a convoluted mess.
         </td>
         <td>Add the item with the specified id to the inventory</td>
         <td>(Id of the item to add)</td>
-        <td></td>
+        <td>Add item named <code>Key1</code>to inventory: <code>["AddItem", "Key1"]</code></td>
     </tr>
     <tr>
         <td>
@@ -266,7 +273,7 @@ Actions are quite a convoluted mess.
         </td>
         <td>Remove the item with the specified id from the inventory</td>
         <td>(Id of the item to remove)</td>
-        <td></td>
+        <td>Remove item named <code>Key1</code> from inventory: <code>["RemoveItem", "Key1"]</code></td>
     </tr>
     <tr>
         <td>
@@ -274,7 +281,10 @@ Actions are quite a convoluted mess.
         </td>
         <td>Set the value of a GameState entry</td>
         <td>(Id of the GameState entry to change), (value, can be "true", "false", "toggle")</td>
-        <td></td>
+        <td>
+            Set entry named <code>Entry1</code> to <code>true</code>: <code>["SetGameState", "Entry1", "true"]</code><br>
+            Toggle value named <code>Entry1</code>: <code>["SetGameState", "Entry1", "toggle"]</code>
+        </td>
     </tr>
     <tr>
         <td>
@@ -282,7 +292,10 @@ Actions are quite a convoluted mess.
         </td>
         <td>Checks if item with specified id is present in the inventory. To check if an item is not present, add a <code>!</code> in front of the id. If true, it proceeds with executing the rest of the actions. If false, it exits.</td>
         <td>(Id of the item)</td>
-        <td></td>
+        <td>
+            Require item named <code>Key1</code> to be in inventory: <code>["RequireItem", "Key1"]</code><br>
+            Require item named <code>Key1</code> to not be in inventory: <code>["RequireItem", "!Key1"]</code>
+        </td>
     </tr>
     <tr>
         <td>
@@ -290,7 +303,10 @@ Actions are quite a convoluted mess.
         </td>
         <td>Checks if the specified GameState is true. To check if  a GameState entry is false, add a <code>!</code> in front of the key. If true, it proceeds with executing the rest of the actions, if false, it exits.</td>
         <td>(Id of the GameState entry)</td>
-        <td></td>
+        <td>
+            Require entry named <code>Entry1</code> to be true: <code>["RequireGameState", "Entry1"]</code><br>
+            Require entry named <code>Entry1</code> to be false: <code>["RequireGameState", "!Entry1"]</code>
+        </td>
     </tr>
     <tr>
         <td>
@@ -298,7 +314,7 @@ Actions are quite a convoluted mess.
         </td>
         <td>If this action is followed by a <code>Require</code> action, it checks if said Require evals to true, it executes the following code block. If it is false, it jumps to the corresponding <code>EndBlock</code> action.</td>
         <td>(arbitrary name for block)</td>
-        <td></td>
+        <td>Start block with name <code>T</code>: <code>["StartBlock", "T"]</code></td>
     </tr>
     <tr>
         <td>
@@ -306,7 +322,7 @@ Actions are quite a convoluted mess.
         </td>
         <td>Denotes the end of a block started with <code>StartBlock</code>. Every <code>StartBlock</code> must have a corresponding <code>EndBlock</code> action. Else it will raise an error</td>
         <td>(arbitrary name for block)</td>
-        <td></td>
+        <td>End block with name <code>T</code>: <code>["EndBlock", "T"]</code></td>
     </tr>
     <tr>
         <td>
