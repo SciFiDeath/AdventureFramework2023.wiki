@@ -38,3 +38,24 @@ For you to be even able to add items to the inventory, said items first need to 
 -   `image`: The path to the image of the item.
 
 The keys of the items in the `items.json` file are the ids you use to add items to the inventory.
+
+## RedBull
+
+RedBulls are apparently some magical potion now. Because they are special, the player can have multiple of them, not only 1 as with all other items. The RedBulls are also stored in the GameState. They are builtin, so you don't need to declare anything anywhere and can just use the following methods:
+
+>Note: This is a property, not a method, so don't add parentheses after it.
+- `int RedBullCount`: The amount of RedBulls the player has.
+- `void AddRedBull(int amount = 1)`: Add a RedBull to the player's inventory. The default amount is 1.
+- `void RemoveRedBull(int amount = 1)`: Remove a RedBull from the player's inventory. The default amount is 1.
+
+If you don't want to specify an amount of RedBulls to add or remove, you can just ignore the parameter and use it like that:
+```cs
+AddRedBull(); // Adds 1 RedBull
+RemoveRedBull(); // Removes 1 RedBull
+```
+
+If you want to add or remove multiple RedBulls at once, you can specify the amount like this:
+```cs
+AddRedBull(5); // Adds 5 RedBulls
+RemoveRedBull(5); // Removes 5 RedBulls
+```
