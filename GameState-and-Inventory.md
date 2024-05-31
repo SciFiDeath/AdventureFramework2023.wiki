@@ -45,17 +45,14 @@ RedBulls are apparently some magical potion now. Because they are special, the p
 
 >Note: This is a property, not a method, so don't add parentheses after it.
 - `int RedBullCount`: The amount of RedBulls the player has.
-- `void AddRedBull(int amount = 1)`: Add a RedBull to the player's inventory. The default amount is 1.
-- `void RemoveRedBull(int amount = 1)`: Remove a RedBull from the player's inventory. The default amount is 1.
+- `void ChangeRedBull(int amount)`: Add or remove RedBulls. If you want to add RedBulls, use a positive number, if you want to remove RedBulls, use a negative number.
 
-If you don't want to specify an amount of RedBulls to add or remove, you can just ignore the parameter and use it like that:
-```cs
-AddRedBull(); // Adds 1 RedBull
-RemoveRedBull(); // Removes 1 RedBull
-```
+```csharp
+var x = GameState.RedBullCount; // Get the amount of RedBulls the player has
 
-If you want to add or remove multiple RedBulls at once, you can specify the amount like this:
-```cs
-AddRedBull(5); // Adds 5 RedBulls
-RemoveRedBull(5); // Removes 5 RedBulls
+GameState.ChangeRedBull(1); // Add 1 RedBull
+GameState.ChangeRedBull(-1); // Remove 1 RedBull
+
+GameState.ChangeRedBull(3); // Add 3 RedBulls
+GameState.ChangeRedBull(-3); // Remove 3 RedBulls
 ```
