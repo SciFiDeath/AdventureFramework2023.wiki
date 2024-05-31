@@ -1,7 +1,8 @@
 # Implementing SFX (sound effects) and background tracks
 
 This service has to be used if you want to change the music in the game, or if you want to play a sfx effect.
-<!-- To use it in your minigame, simply add `using Framework.Sound;` at the beginning of the C# code of your minigame.  -->
+### Disclaimer:
+The soundservice is **not** set up for each page individually, but is being initialised in the home page. So when you want to test your sound-implementation, don't just reload `https://localhost:7193/testpage`, go back to `https:/localhost:7193` and reload, click on the link for the testpage.
 
 
 ## Methods of the sound service
