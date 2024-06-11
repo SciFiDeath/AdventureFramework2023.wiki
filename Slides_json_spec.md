@@ -312,15 +312,25 @@ Actions are quite a convoluted mess.
         <td>
             <code>StartBlock</code>
         </td>
-        <td>If this action is followed by a <code>Require</code> action, it checks if said Require evals to true, it executes the following code block. If it is false, it jumps to the corresponding <code>EndBlock</code> action.</td>
-        <td>(arbitrary name for block) or maybe just emtpy string, does actually not make any differnence</td>
-        <td>Start block with name <code>T</code>: <code>["StartBlock", "T"]</code></td>
+        <td>If this action is followed by a <code>Require</code> action, it checks if said Require evals to true, it executes the following code block. If it is false, it jumps to the corresponding <code>EndBlock</code> action. Basically like a crappy goto. You can use the same name for multiple <code>StartBlock</code> statements.</td>
+        <td>(arbitrary name for block)</td>
+        <td>
+            Start block with name <code>T</code>: <code>["StartBlock", "T"]</code><br />
+            There should be a GameState entry named <code>False</code>, so with that you can force a jump to the <code>EndBlock</code> statement like this:<br />
+            <code>[
+["StartBlock", "T"],
+["RequireGameState", "False"],
+["Route", "Slide1"],
+["EndBlock", "T"]
+]</code>
+            Here it will never reach the <code>Route</code> action, because the <code>RequireGameState</code> will always force a jump to the <code>EndBlock</code>.
+        </td>
     </tr>
     <tr>
         <td>
             <code>EndBlock</code>
         </td>
-        <td>Denotes the end of a block started with <code>StartBlock</code>. Every <code>StartBlock</code> must have a corresponding <code>EndBlock</code> action. Else it will raise an error</td>
+        <td>Denotes the end of a block started with <code>StartBlock</code>. <!-- Every <code>StartBlock</code> must have a corresponding <code>EndBlock</code> action. Else it will raise an error -->The name of every <code>EndBlock</code> must be unique</td>
         <td>(arbitrary name for block)</td>
         <td>End block with name <code>T</code>: <code>["EndBlock", "T"]</code></td>
     </tr>
