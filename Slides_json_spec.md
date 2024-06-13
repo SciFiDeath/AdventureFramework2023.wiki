@@ -372,9 +372,51 @@ Actions are quite a convoluted mess.
         <td>(again, no param needed, but just any string)</td>
         <td></td>
     </tr>
+    <tr>
+        <td><code>ChangeRedBull</code>
+        <td>
+            Change the amount of redbulls the player has. Use positive numbers to add, negative numbers to remove.
+            Negative amounts of redbulls don't exist, lowest amount is 0.
+        </td>
+        <td>(amount of redbulls)</td>
+        <td>
+            Add 2 RedBulls: <code>["ChangeRedBull", "2"]</code><br />
+            Remove 2 RedBulls: <code>["ChangeRedBull", "-2"]</code>
+        </td>
+    </tr>
+    <tr>
+        <td><code>RequireRedBull</code></td>
+        <td>
+            Require that the player has specific amounts of redbulls. Can be used in 4 different modes:<br />
+            <ul>
+                <li><code>=n</code>: The player must have exactly n redbulls</li>
+                <li><code>&lt;n</code>: The player must have less than n redbulls</li>
+                <li><code>&gt;n</code>: The player must more than the n redbulls</li>
+                <li><code>n-t</code>: The player must have between n and t redbulls (n &lt; redbulls &lt; t)</li>
+            </ul>
+        </td>
+        <td>(string that matches this regex:<br /> <code>(^=\d+$)|(^<\d+$)|(^>\d+$)|(^\d+-\d+$)</code>)</td>
+        <td>
+            Require exactly 2 redbulls: <code>["RequireRedBull", "=2"]</code><br />
+            Require less than 2 redbulls: <code>["RequireRedBull", "&lt;2"]</code><br />
+            Require more than 2 redbulls: <code>["RequireRedBull", "&gt;2"]</code><br />
+            Require between 2 and 5 redbulls: <code>["RequireRedBull", "2-5"]</code>
+        </td>
+    </tr>
+    <tr>
+        <td><code>ShowMessage</code></td>
+        <td>
+            Show a message popup on the screen.
+        </td>
+        <td>(your message, can be any string really)</td>
+        <td>
+            Show message "Hello World!": <code>["ShowMessage", "Hello World!"]</code>
+        </td>
+    </tr>
 </table>
 
 ### Naming Conventions
+>Note: Take the things noted here with a grain of salt. I just randomly came up with all this stuff and you can do it any way you see fit. Just make sure that your system is somewhat logical and consistent.
 
 <table>
     <tr>
@@ -394,7 +436,7 @@ Actions are quite a convoluted mess.
     <tr>
         <td><code>ButtonId</code></td>
         <td>
-            The <code>ButtonId</code> must be unique across all buttons on a slide. It doesn't have to contain the name of the slide. Naming in either snake_case.
+            The <code>ButtonId</code> must be unique across all buttons on a slide. It doesn't have to contain the name of the slide. Naming in  snake_case.
         </td>
         <td>
             <code>exit_door</code>
@@ -409,11 +451,18 @@ Actions are quite a convoluted mess.
             <code>hm305.blackboard_closeup.exit_door</code>
         </td>
     </tr>
+    <!-- <tr>
+        <td>Minigames</td>
+        <td>Minigames should be named like the following:<br><code>&lt;SlideId&gt;.&lt;Minigame name&gt;</code></td>
+        <td>
+            <code>hm305.blackboard_closeup.code_terminal</code>
+        </td>
+    </tr> -->
     <tr>
         <td>Minigames</td>
-        <td>Minigames should be named like the following:<br><code>&lt;SlideId&gt;.&lt;Minigame name&gt;.minigame</code></td>
+        <td>You can name minigames the either the same way you name Slides of the same way you name buttons, just be consistent</td>
         <td>
-            <code>hm305.blackboard_closeup.code_terminal.minigame</code>
+            <code>hm305.code_terminal</code>
         </td>
     </tr>
 </table>
