@@ -20,6 +20,8 @@ All color values are strings that can be in any format that is supported by CSS.
 
 ### Recurring Properties
 
+The following properties are implemented by all SVGElements:
+
 -   `string CustomStyle`: A string containing CSS that will be applied to the element. This is applied after all other styles, so it can override them. This is useful if you want to apply styles that are not directly supported by the element.
 -   **Mouse Events**: Every one of these events is in the format `Action<EventArgs> OnEventName`. The function must accept exactly one parameter, which must be of type `EventArgs`. Because they are all Mouse-Events, you can cast the `EventArgs` to `MouseEventArgs` to get more information. [More on that here](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.components.web.mouseeventargs?view=aspnetcore-8.0). All SVGElements have the following Mouse-Events:
     -   `Action<EventArgs> OnClick`: Fired when the element is clicked
