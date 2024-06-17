@@ -413,10 +413,21 @@ Actions are quite a convoluted mess.
             Show message "Hello World!": <code>["ShowMessage", "Hello World!"]</code>
         </td>
     </tr>
+    <tr>
+        <td><code>PlayVideo</code></td>
+        <td>
+            Play a video. The second parameter works in the same way as the points for an button with type image, with the only difference that you have to specifiy <strong>all</values> for the video to be displayed correctly.
+        </td>
+        <td>(comma seperated string of position data), (path to the video file)</td>
+        <td>
+            Play the video frog.mp4 at /videos/ with a width of 1000 at topleft=100,300 <code>["PlayVideo", "100,300,1000,1000, "/videos/frog.mp4"]</code>
+        </td>
+    </tr>
 </table>
 
 ### Naming Conventions
->Note: Take the things noted here with a grain of salt. I just randomly came up with all this stuff and you can do it any way you see fit. Just make sure that your system is somewhat logical and consistent.
+
+> Note: Take the things noted here with a grain of salt. I just randomly came up with all this stuff and you can do it any way you see fit. Just make sure that your system is somewhat logical and consistent.
 
 <table>
     <tr>
@@ -468,7 +479,8 @@ Actions are quite a convoluted mess.
 </table>
 
 # Folder Structure
-<!-- 
+
+<!--
 Pages
     Index.razor
 Shared
@@ -478,6 +490,7 @@ Shared
         <Slide stuff>
     Services
         <SlideService, GameState, Mouse- and KeyboardService, JsonUtility etc.> -->
+
 ```
 wwwroot
     images

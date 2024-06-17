@@ -190,3 +190,23 @@ The aforementioned expression is equivalent to
 ```cs
 Finish([["Route", "OtherSlide"]]);
 ```
+
+### Backbutton and Default Route
+
+Every MinigameDefClass has a property `BackButton` and a property `DefaultRoute`. The `BackButton` is an `Image` that is displayed in the top left corner of the screen. If you click on it, the minigame will finish with the `DefaultRoute` as the route to go to. To actually use this, you have to override the `DefaultRoute` property. **You need to set this property if the button is visible, otherwise the minigame will throw an error.**
+
+```cs
+public override string DefaultRoute { get; set; } = "OtherSlide";
+```
+
+The `BackButton` is invisible by default, so if you need it, you can show it by setting the `Visible` property to `true`.
+
+```cs
+// in the constructor
+public MyMinigame()
+{
+    BackButton.Visible = true;
+}
+```
+
+As the `BackButton` is an `Image`, you can also change it's position and size, but that is not recommended, as it would break continuity with the rest of the slides. Only do this if the button, for example, overlaps with some other UI-Element in your minigame.

@@ -28,6 +28,7 @@
 
 -   [Custom GameObjects]
 -   [SVGElement Reference](SVG-Element-Reference)
+-   [Debug Mode](Debug-Mode)
 
 ## Contributing
 
