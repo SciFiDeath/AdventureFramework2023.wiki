@@ -478,6 +478,92 @@ Actions are quite a convoluted mess.
     </tr>
 </table>
 
+## Examples
+
+```jsonc
+{
+    "HM305": {
+        "Tags": ["START"], // mark this slide as the start
+        "Image": "images/HM305_fromEntrance.jpg",
+        "Buttons": {
+            "Blackboard": {
+                "Type": "polygon",
+                "Points": "1085,285 1085,440 1282,441 1288,254",
+                "Actions": [["Route", "HM305blackboard"]] // route to "HM305blackboard" when clicked
+            },
+            "Beamer": {
+                "Type": "polygon",
+                "Points": "915,197,956,217,956,248,918,256,868,244,869,217",
+                "Actions": [
+                    ["RequireItem", "goldkey"], // if the player has the item "goldkey"
+                    ["Route", "HM305Beamer"] // route to "HM305Beamer"
+                ]
+            },
+            "Back": {
+                "Type": "image",
+                "Image": "UI_Images/backImg.png", // image path
+                "Points": "10,10,100,100",
+                "Actions": []
+            },
+            "BackPolygon": {
+                "Type": "polygon",
+                "Points": "27,15 95,17 102,29 102,95 90,104 27,104 17,95 15,27",
+                "Actions": [["Route", "HM305DoorClosed"]]
+            },
+            "RectTest": {
+                "Type": "rect",
+                "Points": "100,100,200,200",
+                "Actions": [
+                    ["StartBlock", "T"],
+                    ["RequireGameState", "!HM305.CircleTest"], // if HM305.CircleTest is true jump to ["EndBlock", "T"]
+                    // else, continue here
+                    ["Sleep", "2000"], // wait for 2 seconds
+
+                    ["StartBlock", "A"],
+                    ["RequireItem", "goldkey"], // if player doesn't have the item "goldkey", jump to ["EndBlock", "A"]
+                    // else continue here
+                    ["RemoveItem", "goldkey"], // remove the item "goldkey"
+
+                    ["StartBlock", "B"],
+                    ["RequireGameState", "False"], // always jump to ["EndBlock", "B"], as "False" is always false
+
+                    ["EndBlock", "A"],
+                    ["AddItem", "goldkey"], // add the item "goldkey"
+                    ["Exit", ""], // stop execution of further actions (like return)
+
+                    ["EndBlock", "T"],
+                    ["SetGameState", "HM305.CircleTest", "false"], // set the GameState entry "HM305.CircleTest" to false
+                    ["Exit", ""], // stop execution of further actions (like return)
+                    ["EndBlock", "B"],
+                    ["SetGameState", "HM305.CircleTest", "true"] // set the GameState entry "HM305.CircleTest" to true
+                ],
+                "Visible": true // will create a GameState entry "HM305.RectTest" and set it to true
+                // the button will thus be visible at the start
+            },
+            "CircleTest": {
+                "Type": "circle",
+                "Points": "100,100,50",
+                "Actions": [
+                    ["Route", "MinigameTest3"],
+                    ["StopMusic", ""] // stop the music
+                ],
+                "Visible": false // will create a GameState entry "HM305.CircleTest" and set it to false
+                // the button will thus be invisible at the start
+            },
+            "PresetTest": {
+                "Type": "preset",
+                "Image": "right",
+                "Actions": [
+                    ["PlayVideo", "0,0,1000,1000", "monkey.mp4"], // play a video
+                    ["Route", "HM305DoorClosed"],
+                    ["ShowMessage", "Hello World!"] // show a message
+                ]
+            }
+        }
+    }
+}
+```
+
 # Folder Structure
 
 <!--

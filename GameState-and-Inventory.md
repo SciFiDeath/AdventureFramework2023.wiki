@@ -19,6 +19,15 @@ The GameState contains a big dictionary of booleans, that can be used to store s
 
 While you can add entries to the GameState using `SetState`, I don't recommend this. Instead, you should use the `gamestate.json` file. This file is an object with string keys and boolean values. If you add an entry to this file, it will be loaded into the GameState. Make sure to name the entries in a way that makes sense, it is better to be overdescriptive than to be too short. Beware of the fact, that the visibilities of the slides are named in the format `slideId.buttonId`, so make sure that your keys don't collide with these.
 
+### Examples
+
+```csharp
+GameState.SetState("hasKey", true); // Set the value of the GameState entry "hasKey" to true
+GameState.GetState("hasKey"); // Get the value of the GameState entry "hasKey"
+GameState.CheckForState("hasKey"); // Check if the GameState entry "hasKey" exists
+GameState.ToggleState("hasKey"); // Toggle the value of the GameState entry "hasKey"
+```
+
 ## Inventory
 
 The GameState also contains the inventory, which is a list of all items that the player currently has. The naming might be confusing, but you should not confuse the GameState _class_ with the dictionary of bools it contains (often referred to as the GameState).
@@ -39,13 +48,22 @@ For you to be even able to add items to the inventory, said items first need to 
 
 The keys of the items in the `items.json` file are the ids you use to add items to the inventory.
 
+### Examples
+
+```csharp
+Inventory.AddItem("key"); // Add the item with the id "key" to the Inventory
+Inventory.RemoveItem("key"); // Remove the item with the id "key" from the Inventory
+Inventory.CheckForItem("key"); // Check if the item with the id "key" is in the Inventory
+```
+
 ## RedBull
 
 RedBulls are apparently some magical potion now. Because they are special, the player can have multiple of them, not only 1 as with all other items. The RedBulls are also stored in the GameState. They are builtin, so you don't need to declare anything anywhere and can just use the following methods:
 
->Note: This is a property, not a method, so don't add parentheses after it.
-- `int RedBullCount`: The amount of RedBulls the player has.
-- `void ChangeRedBull(int amount)`: Add or remove RedBulls. If you want to add RedBulls, use a positive number, if you want to remove RedBulls, use a negative number.
+> Note: This is a property, not a method, so don't add parentheses after it.
+
+-   `int RedBullCount`: The amount of RedBulls the player has.
+-   `void ChangeRedBull(int amount)`: Add or remove RedBulls. If you want to add RedBulls, use a positive number, if you want to remove RedBulls, use a negative number.
 
 ```csharp
 var x = GameState.RedBullCount; // Get the amount of RedBulls the player has
