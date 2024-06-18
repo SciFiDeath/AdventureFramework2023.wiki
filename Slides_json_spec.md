@@ -416,11 +416,11 @@ Actions are quite a convoluted mess.
     <tr>
         <td><code>PlayVideo</code></td>
         <td>
-            Play a video. The second parameter works in the same way as the points for an button with type image, with the only difference that you have to specifiy <strong>all</values> for the video to be displayed correctly.
+            Play a video. The second parameter works almost in the same way as the points for an button with type image, with the only difference that you have to specifiy <strong>all</values> for the video to be displayed correctly. And for some reason, height and width are switched. The third parameter is the path to the video file.
         </td>
         <td>(comma seperated string of position data), (path to the video file)</td>
         <td>
-            Play the video frog.mp4 at /videos/ with a width of 1000 at topleft=100,300 <code>["PlayVideo", "100,300,1000,1000, "/videos/frog.mp4"]</code>
+            Play the video frog.mp4 at /videos/ with a width of 1000 at topleft=100,300 <code>["PlayVideo", "100,300,700,1000, "/videos/frog.mp4"]</code>
         </td>
     </tr>
 </table>
