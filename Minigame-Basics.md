@@ -191,7 +191,7 @@ The aforementioned expression is equivalent to
 Finish([["Route", "OtherSlide"]]);
 ```
 
-### Backbutton and Default Route
+### BackButton and DefaultRoute
 
 Every MinigameDefClass has a property `BackButton` and a property `DefaultRoute`. The `BackButton` is an `Image` that is displayed in the top left corner of the screen. If you click on it, the minigame will finish with the `DefaultRoute` as the route to go to. To actually use this, you have to override the `DefaultRoute` property. **You need to set this property if the button is visible, otherwise the minigame will throw an error.**
 
