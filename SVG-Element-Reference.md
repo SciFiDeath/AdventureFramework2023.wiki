@@ -186,7 +186,7 @@ This is a way to use any SVG element there exists. You can use this to create el
 
 #### Properties
 
--   `string TagName`: The tag of the element. This is the name of the element, like `rect`, `circle`, `polygon`, etc.
+-   `string CustomTagName`: The tag of the element. This is the name of the element, like `rect`, `circle`, `polygon`, etc.
 -   `Dictionary<string, object> Attributes`: A dictionary containing the attributes of the element. The key is the name of the attribute, the value is the value of the attribute.
 -   `Dictionary<string, object> Styles`: A dictionary containing the styles of the element. The key is the name of the style, the value is the value of the style.
 -   `Dictionary<string, Action<EventArgs>> Callbacks`: A dictionary containing the callbacks of the element. The key is the name of the callback, the value is the callback itself.
