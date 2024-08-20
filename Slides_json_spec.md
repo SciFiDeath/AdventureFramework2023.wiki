@@ -420,7 +420,7 @@ Actions are quite a convoluted mess.
         </td>
         <td>(comma seperated string of position data), (path to the video file)</td>
         <td>
-            Play the video frog.mp4 at /videos/ with a width of 1000 at topleft=100,300 <code>["PlayVideo", "100,300,700,1000, "/videos/frog.mp4"]</code>
+            Play the video frog.mp4 at /videos/ with a width of 1000 and height of 700 at topleft=100,300 <code>["PlayVideo", "100,300,700,1000, "/videos/frog.mp4"]</code>
         </td>
     </tr>
 </table>
