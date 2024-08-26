@@ -54,3 +54,7 @@ All commands marked with a `*` are shorthands for an action and are used in the 
 -   `update()`: Is supposed to force a re-render of the slide, to show GameState changes for example. It does not seem to work properly.
 
 -   `reRoute()`: Routes to a random slide and then right back. Used in place for `update()`, as this method actually displays all changes properly.
+
+-   `getSaveString()`: Prints the save-string containing the entire GameState.
+
+-   `loadSaveString(saveString: string)`: Load the game from a given save-string.
